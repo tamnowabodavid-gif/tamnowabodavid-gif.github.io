@@ -177,6 +177,7 @@ body.hasnav #app{padding-bottom:96px}
 <script src="contrat.js"></script>
 <script src="prestations.js"></script>
 <script src="ouvrages.js"></script>
+<script src="ouvrages2.js"></script>
 <script src="etapes.js"></script>
 <script src="parpaings.js"></script>
 <script src="metre.js"></script>
@@ -215,6 +216,8 @@ body.hasnav #app{padding-bottom:96px}
 <script src="securite.js"></script>
 <script src="contrat3.js"></script>
 <script src="bail2.js"></script>
+<script src="immo.js"></script>
+<script src="edl.js"></script>
 <script src="fond.js"></script>
 <script src="murs.js"></script>
 <script src="devis2.js"></script>
@@ -224,6 +227,8 @@ body.hasnav #app{padding-bottom:96px}
 <script src="murpieces.js"></script>
 <script src="dalle2.js"></script>
 <script src="porteurs.js"></script>
+<script src="axes.js"></script>
+<script src="metiers.js"></script>
 <script src="charpplan.js"></script>
 <script src="bonplomb.js"></script>
 <script src="unifil.js"></script>
@@ -253,13 +258,17 @@ body.hasnav #app{padding-bottom:96px}
 <script src="rubriques.js"></script>
 <script src="support.js"></script>
 <script src="archive.js"></script>
+<script src="projdocs.js"></script>
+<script src="matloc.js"></script>
+<script src="permco.js"></script>
+<script src="devise.js"></script>
 <script src="modules.js"></script>
 <script src="icons.js"></script>
 <script src="limites.js"></script><script src="drive.js"></script><script src="plansauto.js"></script><script src="logos.js"></script><script src="correctifs.js"></script>
 <script src="i18n-data.js"></script>
 <script src="i18n.js"></script>
 <script>
-$('#btnBack').onclick=()=>{ui.devisId=null;ui.bonId=null;go(ui.view==='bail'?'locations':ui.view==='fondcat'?'catalogue':'home')};
+$('#btnBack').onclick=()=>{if(ui.view==='edl'&&typeof edlRetour==='function'){edlRetour();return}ui.devisId=null;ui.bonId=null;go(ui.view==='bail'?'locations':ui.view==='fondcat'?'catalogue':'home')};
 $('#btnCat').onclick=()=>go('catalogue');
 $('#btnSettings').onclick=formReglages;
 window.addEventListener('unhandledrejection',e=>{const r=e.reason;console.error(r);toast('Erreur : '+((r&&(r.message||r.code))||r))});
