@@ -5,7 +5,7 @@ const KTI_CODE="KTI";try{localStorage.removeItem("ge_local")}catch{}const LGV={m
     <label class="f"><span>Mot de passe</span><input id="lgPass" type="password" value="${esc(LGV.p)}" autocomplete="current-password" onkeydown="if(event.key==='Enter')lgEntreprise()"></label><input type="hidden" id="lgMail" value="${esc(LGV.m)}">
     <button class="btn block" onclick="lgEntreprise()">Se connecter</button>
     <div class="row" style="gap:6px;margin-top:8px"><button class="btn ghost small" style="flex:1" onclick="lgEntreprise('oubli')">Mot de passe oublié</button><button class="btn ghost small" style="flex:1" onclick="lgEntreprise('creer')">Première connexion</button></div>
-    <a class="lglien" href="https://tamnowabodavid-gif.github.io/GESTION-ENTREPRISE/decouvrir/" target="_blank" rel="noopener">Pas encore client ? Essai gratuit 7 jours ›</a>`:n==="emp"?r=`${a}<h2>👷 Employé</h2>${i}
+    <a class="lglien" href="https://app.kleintechinnovation.com/decouvrir/" target="_blank" rel="noopener">Pas encore client ? Essai gratuit 7 jours ›</a>`:n==="emp"?r=`${a}<h2>👷 Employé</h2>${i}
     <label class="f"><span>NIP (4 chiffres)</span><input id="lgTel" inputmode="numeric" maxlength="12" placeholder="ex. 4821" autocomplete="username"></label>
     <label class="f"><span>Code secret (6 chiffres)</span><input id="lgCode" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" onkeydown="if(event.key==='Enter')lgEmploye()"></label>
     <button class="btn block" onclick="lgEmploye()">Se connecter</button>
