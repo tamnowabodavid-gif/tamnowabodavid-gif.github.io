@@ -174,3 +174,11 @@ html[data-theme=dark] .plsvg{background:#fff}
 .ro .rhead button,.ro .subtabs button,.ro .bnav button,.ro [onclick*="pdf"],.ro [onclick*="viewAsset"],.ro [onclick*="galOpen"],.ro [onclick*="ganttDetail"],.ro .th img{pointer-events:auto}.ro input,.ro select,.ro textarea{opacity:.75}.ro .fab,.ro .delb{display:none!important}
 .xbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .vadm{display:flex;gap:4px;margin-top:6px;border-top:1px solid var(--line,#eee);padding-top:6px}
+
+/* Signature du client au doigt (approbation d'un devis) */
+.apsigz{position:relative;height:190px;border:1.5px dashed #9AA6BB;border-radius:14px;background:#fff;touch-action:none;overflow:hidden}
+.apsigz.on{border-style:solid;border-color:var(--acc)}
+.apsigz canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.apsigl{position:absolute;left:16px;right:16px;bottom:34px;border-top:1px solid #C9D0DC;padding-top:4px;font-size:12px;color:#8A95A8;pointer-events:none}
+.apsigz.on .apsigl{opacity:.35}
+.apsigv{display:block;max-height:44px;max-width:180px;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 6px}
