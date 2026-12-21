@@ -1,5 +1,5 @@
 /* GESTION D'ENTREPRISE - (c) KLEIN TECH-INNOVATION - tous droits réservés */
-const DXL={TRAITS:7,BETON:8,ACIERS:1,CADRES:5,COTES:3,TEXTES:7,CHARPENTE:30,PANNES:4,AXES:6,COUPES:40};function dxLayer(e,r){const s=(e.getAttribute("stroke")||"").toLowerCase(),t=(e.getAttribute("fill")||"").toLowerCase(),n=e.getAttribute("stroke-dasharray");return r==="text"?"TEXTES":/c0392b|e74c3c/.test(s+t)?"ACIERS":/1f5fa8/.test(s)?"CADRES":/1b2631|#666$/.test(s)?"COTES":/a47c48|c8a06a|8a6a3a|e8d5b0/.test(s+t)?"CHARPENTE":/2e86c1/.test(s)?"PANNES":n?"AXES":/hbeton|hmaco/.test(t)?"BETON":/f8c471/.test(t)?"COUPES":"TRAITS"}const dxTxt=e=>String(e).replace(/[^\x20-\x7e]/g,r=>"\\U+"+r.charCodeAt(0).toString(16).toUpperCase().padStart(4,"0"));function dxTranslate(e){let r=0,s=0;for(let t=e.parentNode;t&&t.getAttribute;t=t.parentNode){const n=t.getAttribute("transform")||"",o=n.match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/);o&&(r+=+o[1],s+=+o[2])}return[r,s]}function dxEntities(e,r,s=0,t=0){const n=new DOMParser().parseFromString(e,"image/svg+xml"),o=n.documentElement,h=o.querySelector("g[transform]")||o,x=[],p=r,S=new Set,c=(a,i,u)=>[s+(a+u[0])*p,t-(i+u[1])*p],E=a=>(+a).toFixed(4),b=(a,i,u)=>{S.add(a),x.push(`0
+const DXL={TRAITS:7,BETON:8,ACIERS:1,CADRES:5,COTES:3,TEXTES:7,CHARPENTE:30,PANNES:4,AXES:6,COUPES:40};function dxLayer(e,r){const s=(e.getAttribute("stroke")||"").toLowerCase(),t=(e.getAttribute("fill")||"").toLowerCase(),n=e.getAttribute("stroke-dasharray");return r==="text"?"TEXTES":/c0392b|e74c3c/.test(s+t)?"ACIERS":/1f5fa8/.test(s)?"CADRES":/1b2631|#666$/.test(s)?"COTES":/a47c48|c8a06a|8a6a3a|e8d5b0/.test(s+t)?"CHARPENTE":/2e86c1/.test(s)?"PANNES":n?"AXES":/hbeton|hmaco/.test(t)?"BETON":/f8c471/.test(t)?"COUPES":"TRAITS"}const dxTxt=e=>String(e).replace(/[^\x20-\x7e]/g,r=>"\\U+"+r.charCodeAt(0).toString(16).toUpperCase().padStart(4,"0"));function dxTranslate(e){let r=0,s=0;for(let t=e.parentNode;t&&t.getAttribute;t=t.parentNode){const n=t.getAttribute("transform")||"",o=n.match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/);o&&(r+=+o[1],s+=+o[2])}return[r,s]}function dxEntities(e,r,s=0,t=0){const n=new DOMParser().parseFromString(e,"image/svg+xml"),o=n.documentElement,T=o.querySelector("g[transform]")||o,x=[],p=r,S=new Set,c=(a,i,u)=>[s+(a+u[0])*p,t-(i+u[1])*p],E=a=>(+a).toFixed(4),b=(a,i,u)=>{S.add(a),x.push(`0
 LINE
 8
 ${a}
@@ -14,7 +14,7 @@ ${E(u[0])}
 21
 ${E(u[1])}
 31
-0`)};h.querySelectorAll("line,rect,circle,text,path").forEach(a=>{if(a.closest("pattern,defs"))return;const i=dxTranslate(a),u=dxLayer(a,a.tagName==="text"?"text":""),l=d=>+(a.getAttribute(d)||0);if(a.tagName==="line")b(u,c(l("x1"),l("y1"),i),c(l("x2"),l("y2"),i));else if(a.tagName==="rect"){const d=l("x"),f=l("y"),m=l("width"),A=l("height");if(m<=0||A<=0)return;const T=c(d,f,i),C=c(d+m,f,i),g=c(d+m,f+A,i),N=c(d,f+A,i);[[T,C],[C,g],[g,N],[N,T]].forEach(([D,X])=>b(u,D,X))}else if(a.tagName==="circle"){const d=c(l("cx"),l("cy"),i);S.add(u),x.push(`0
+0`)};T.querySelectorAll("line,rect,circle,text,path").forEach(a=>{if(a.closest("pattern,defs"))return;const i=dxTranslate(a),u=dxLayer(a,a.tagName==="text"?"text":""),l=d=>+(a.getAttribute(d)||0);if(a.tagName==="line")b(u,c(l("x1"),l("y1"),i),c(l("x2"),l("y2"),i));else if(a.tagName==="rect"){const d=l("x"),f=l("y"),m=l("width"),h=l("height");if(m<=0||h<=0)return;const A=c(d,f,i),C=c(d+m,f,i),g=c(d+m,f+h,i),N=c(d,f+h,i);[[A,C],[C,g],[g,N],[N,A]].forEach(([D,O])=>b(u,D,O))}else if(a.tagName==="circle"){const d=c(l("cx"),l("cy"),i);S.add(u),x.push(`0
 CIRCLE
 8
 ${u}
@@ -25,7 +25,7 @@ ${E(d[1])}
 30
 0
 40
-${E(l("r")*p)}`)}else if(a.tagName==="path"){const d=(a.getAttribute("d")||"").match(/[ML]\s*[-\d.]+[ ,]+[-\d.]+/g)||[];let f=null;d.forEach(m=>{const A=m.match(/([ML])\s*([-\d.]+)[ ,]+([-\d.]+)/),T=c(+A[2],+A[3],i);A[1]==="L"&&f&&b(u,f,T),f=T})}else if(a.tagName==="text"){const d=a.textContent.trim();if(!d)return;const f=a.getAttribute("text-anchor")||"start",m=c(l("x"),l("y"),i),A=(+a.getAttribute("font-size")||9)*p*.75,T=(a.getAttribute("transform")||"").match(/rotate\(\s*([-\d.]+)/),C=T?-+T[1]:0,g=f==="middle"?1:f==="end"?2:0;S.add(u),x.push(`0
+${E(l("r")*p)}`)}else if(a.tagName==="path"){const d=(a.getAttribute("d")||"").match(/[ML]\s*[-\d.]+[ ,]+[-\d.]+/g)||[];let f=null;d.forEach(m=>{const h=m.match(/([ML])\s*([-\d.]+)[ ,]+([-\d.]+)/),A=c(+h[2],+h[3],i);h[1]==="L"&&f&&b(u,f,A),f=A})}else if(a.tagName==="text"){const d=a.textContent.trim();if(!d)return;const f=a.getAttribute("text-anchor")||"start",m=c(l("x"),l("y"),i),h=(+a.getAttribute("font-size")||9)*p*.75,A=(a.getAttribute("transform")||"").match(/rotate\(\s*([-\d.]+)/),C=A?-+A[1]:0,g=f==="middle"?1:f==="end"?2:0;S.add(u),x.push(`0
 TEXT
 8
 ${u}
@@ -36,7 +36,7 @@ ${E(m[1])}
 30
 0
 40
-${E(A)}
+${E(h)}
 1
 ${dxTxt(d)}
 50
@@ -96,7 +96,7 @@ ENTITIES
 ENDSEC
 0
 EOF
-`}const dxMpp=e=>{const r=String(e).match(/data-mpp="([\d.]+)"/);return r?+r[1]:.01};async function dxSave(e,r){const s=new Blob([r],{type:"application/dxf"}),t=e.replace(/[^\w\-]+/g,"_").slice(0,60)+".dxf";try{if(typeof downloads<"u"&&downloads){await downloads.save({filename:t,data:s}),toast("Plan DXF enregistré : "+t);return}}catch{}const n=document.createElement("a");n.href=URL.createObjectURL(s),n.download=t,document.body.appendChild(n),n.click(),setTimeout(()=>{URL.revokeObjectURL(n.href),n.remove()},1500),toast("Plan DXF téléchargé : "+t)}function dxNote(e,r,s){const t=/data-mix="1"/.test(e),n=!/data-mpp=/.test(e);if(!t&&!n)return;const o=t?"ATTENTION : vues a des echelles differentes, se referer aux cotes":"Echelle non determinee (1 unite = 1 cm du dessin) : se referer aux cotes";r.used.add("TEXTES"),r.E.push(`0
+`}const dxMpp=e=>{const r=String(e).match(/data-mpp="([\d.]+)"/);return r?+r[1]:.01};async function dxSave(e,r){if(typeof dlOk=="function"&&!dlOk()){toast("🔒 Le gérant n'a pas autorisé le téléchargement des documents de cette rubrique.");return}const s=new Blob([r],{type:"application/dxf"}),t=e.replace(/[^\w\-]+/g,"_").slice(0,60)+".dxf";try{if(typeof downloads<"u"&&downloads){await downloads.save({filename:t,data:s}),toast("Plan DXF enregistré : "+t);return}}catch{}const n=document.createElement("a");n.href=URL.createObjectURL(s),n.download=t,document.body.appendChild(n),n.click(),setTimeout(()=>{URL.revokeObjectURL(n.href),n.remove()},1500),toast("Plan DXF téléchargé : "+t)}function dxNote(e,r,s){const t=/data-mix="1"/.test(e),n=!/data-mpp=/.test(e);if(!t&&!n)return;const o=t?"ATTENTION : vues a des echelles differentes, se referer aux cotes":"Echelle non determinee (1 unite = 1 cm du dessin) : se referer aux cotes";r.used.add("TEXTES"),r.E.push(`0
 TEXT
 8
 TEXTES
@@ -109,4 +109,4 @@ ${.3.toFixed(3)}
 40
 0.08
 1
-${o}`)}function dxUn(e,r){const s=dxMpp(e),t=dxEntities(e,s);dxNote(e,t,0),dxSave((PLCTX.d&&PLCTX.d.numero||"plan")+"_"+r,dxDoc([t]))}function dxTous(e){let r=0;const s=e.map(([t,n])=>{const o=dxMpp(n),h=dxEntities(n,o,r,0);return dxNote(n,h,r),r+=h.W+2,h});dxSave((PLCTX.d&&PLCTX.d.numero||"plans")+"_tous_les_plans",dxDoc(s))}{const e=viewPlans;viewPlans=function(r){const s=e.apply(this,arguments);return setTimeout(()=>{try{const t=$("#frm");if(!t)return;const n=[];if(t.querySelectorAll(".plsvg").forEach((o,h)=>{const x=o.querySelector("svg");if(!x)return;const p=(o.closest("details")&&o.closest("details").querySelector("summary").innerText||"plan "+(h+1)).replace(/^\d+\.\s*/,""),S=x.outerHTML;n.push([p,S]);const c=document.createElement("button");c.type="button",c.className="btn ghost small",c.textContent="⬇ DXF (AutoCAD)",c.style.margin="4px 0",c.onclick=()=>dxUn(S,p),o.insertAdjacentElement("afterend",c)}),n.length){const o=document.createElement("div");o.className="note",o.style.marginBottom="10px",o.innerHTML=`<b>Export DXF</b> : chaque plan s'ouvre dans AutoCAD, ArchiCAD, Revit ou LibreCAD, en mètres à l'échelle réelle, avec des calques (béton, aciers, cadres, cotes, textes, charpente, axes). <button type="button" class="btn sec small" id="dxAll">⬇ Tous les plans en un DXF</button>`,t.prepend(o),$("#dxAll").onclick=()=>dxTous(n)}}catch(t){console.error(t)}},50),s}}
+${o}`)}function dxUn(e,r){const s=dxMpp(e),t=dxEntities(e,s);dxNote(e,t,0),dxSave((PLCTX.d&&PLCTX.d.numero||"plan")+"_"+r,dxDoc([t]))}function dxTous(e){let r=0;const s=e.map(([t,n])=>{const o=dxMpp(n),T=dxEntities(n,o,r,0);return dxNote(n,T,r),r+=T.W+2,T});dxSave((PLCTX.d&&PLCTX.d.numero||"plans")+"_tous_les_plans",dxDoc(s))}{const e=viewPlans;viewPlans=function(r){const s=e.apply(this,arguments);return setTimeout(()=>{try{const t=$("#frm");if(!t)return;const n=[];if(t.querySelectorAll(".plsvg").forEach((o,T)=>{const x=o.querySelector("svg");if(!x)return;const p=(o.closest("details")&&o.closest("details").querySelector("summary").innerText||"plan "+(T+1)).replace(/^\d+\.\s*/,""),S=x.outerHTML;n.push([p,S]);const c=document.createElement("button");c.type="button",c.className="btn ghost small",c.textContent="⬇ DXF (AutoCAD)",c.style.margin="4px 0",c.onclick=()=>dxUn(S,p),o.insertAdjacentElement("afterend",c)}),n.length){const o=document.createElement("div");o.className="note",o.style.marginBottom="10px",o.innerHTML=`<b>Export DXF</b> : chaque plan s'ouvre dans AutoCAD, ArchiCAD, Revit ou LibreCAD, en mètres à l'échelle réelle, avec des calques (béton, aciers, cadres, cotes, textes, charpente, axes). <button type="button" class="btn sec small" id="dxAll">⬇ Tous les plans en un DXF</button>`,t.prepend(o),$("#dxAll").onclick=()=>dxTous(n)}}catch(t){console.error(t)}},50),s}}
