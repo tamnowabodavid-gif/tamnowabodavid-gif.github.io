@@ -69,14 +69,14 @@ body.splash .modal-bg{background:transparent}body:has(#modalRoot .modal) #splash
 html[data-theme=dark]{--bg:#0A1324;--card:#13233F;--ink:#EEF2F8;--mute:#A9B6CC;--line:#22355A;--okbg:#14382B;--ok:#4CC38A;--warnbg:#3A1A24;--warn:#FF8A93;--bluebg:#16294A;--blue:#8FB8E8;color-scheme:dark}
 html[data-theme=dark] .hero{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,#13233F;box-shadow:none}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea,html[data-theme=dark] .cin{background:#0F1D36!important;color:var(--ink)!important;border-color:var(--line)!important}
-html[data-theme=dark] .modal,html[data-theme=dark] .bnav,html[data-theme=dark] .btn.sec,html[data-theme=dark] .tab,html[data-theme=dark] .nbtn,html[data-theme=dark] .actb,html[data-theme=dark] .pcard,html[data-theme=dark] .logoprev,html[data-theme=dark] .mcell,html[data-theme=dark] .prr,html[data-theme=dark] .sigprev{background:var(--card)!important;color:var(--ink)}
+html[data-theme=dark] .modal,html[data-theme=dark] .btn.sec,html[data-theme=dark] .tab,html[data-theme=dark] .nbtn,html[data-theme=dark] .actb,html[data-theme=dark] .pcard,html[data-theme=dark] .logoprev,html[data-theme=dark] .mcell,html[data-theme=dark] .prr,html[data-theme=dark] .sigprev{background:var(--card)!important;color:var(--ink)}
 html[data-theme=dark] .seg{background:#0F1D36}html[data-theme=dark] .seg button.on{background:#22355A;color:var(--ink)}
 html[data-theme=dark] .bar,html[data-theme=dark] .wsteps span{background:#22355A}html[data-theme=dark] .chip{background:#22355A;color:#C6D0E2}
 html[data-theme=dark] .chip.go,html[data-theme=dark] .chip.warn{background:#3b2a17;color:#f5b971}
 html[data-theme=dark] .res{background:#0F1D36;border-color:#2B3D60}html[data-theme=dark] .res .r{border-color:#22355A}
 html[data-theme=dark] .guide{background:#211b14;border-color:#5a4126}html[data-theme=dark] .gstep{border-color:#3a3026}html[data-theme=dark] .gnum{background:#3a3026}
 html[data-theme=dark] .card.warnc{background:#2a1817;border-color:#5c2b27}
-html[data-theme=dark] .th{background:#0F1D36}html[data-theme=dark] .bnav button.on{background:var(--acc2)}
+html[data-theme=dark] .th{background:#0F1D36}html[data-theme=dark] .bnav{background:rgba(19,35,63,.78);border-color:rgba(143,184,232,.22);box-shadow:0 10px 30px rgba(0,0,0,.35)}html[data-theme=dark] .bnav button.on{background:var(--acc2)}
 html[data-theme=dark] .plsvg{background:#fff}
 /* bulletin joint dans une bulle */
 .batt{display:flex;gap:10px;align-items:center;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg,#f4f4f4);border:1px solid var(--line,#ddd);cursor:pointer;color:var(--ink)}
