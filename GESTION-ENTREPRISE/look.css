@@ -54,6 +54,12 @@ body.splash .modal-bg{background:transparent}body:has(#modalRoot .modal) #splash
 .atr-i{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.atr-h+.atr-i{border-top:0}
 .atr-ic{width:40px;height:40px;border-radius:12px;background:var(--acc2);display:grid;place-items:center;font-size:19px;flex:none}
 .atr-t{flex:1;min-width:0}.atr-t b{display:block;font-size:14.5px;line-height:1.3}.atr-t small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* accueil : photo du jour */
+.phj{position:relative;border-radius:22px;overflow:hidden;margin-bottom:12px;aspect-ratio:16/10;background:#0F1B33;cursor:pointer;box-shadow:var(--shadow)}
+.phj img{width:100%;height:100%;object-fit:cover;display:block}
+.phj-o{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(10,19,36,.88));color:#fff}
+.phj-d{font-size:12.5px;opacity:.85}.phj-r{display:flex;align-items:baseline;gap:10px}.phj-r b{flex:1;min-width:0;font-size:19px;font-stretch:112%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.phj-r span{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.phj-b{height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}.phj-b i{display:block;height:100%;background:var(--acc)}
 /* contacts */
 .ctc{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ctc:first-child{border-top:0}
 .ctc .av{width:40px;height:40px;border-radius:50%;background:var(--acc2);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
