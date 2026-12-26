@@ -9,8 +9,7 @@ const KTI_CODE="KTI";try{localStorage.removeItem("ge_local")}catch{}const LGV={m
     <label class="f"><span>NIP (4 chiffres)</span><input id="lgTel" inputmode="numeric" maxlength="12" placeholder="ex. 4821" autocomplete="username"></label>
     <label class="f"><span>Code secret (6 chiffres)</span><input id="lgCode" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" onkeydown="if(event.key==='Enter')lgEmploye()"></label>
     <button class="btn block" onclick="lgEmploye()">Se connecter</button>
-    <button type="button" class="btn ghost small" style="margin-top:8px" onclick="nipOubli()">Code secret oublié ?</button>
-    <div class="sm mute" style="margin-top:10px">Ton NIP et ton code secret te sont donnés par l'entreprise.</div>`:n==="adm"?r=`${a}<h2>Administration</h2>${i}
+    <div class="sm mute" style="margin-top:10px">Ton NIP et ton code secret te sont donnés par l'entreprise. En cas d'oubli, demande au gérant de t'en créer un nouveau.</div>`:n==="adm"?r=`${a}<h2>Administration</h2>${i}
     <label class="f"><span>E-mail</span><input id="lgMail" type="email" autocomplete="username"></label>
     <label class="f"><span>Mot de passe</span><input id="lgPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')lgAdmin()"></label>
     <button class="btn block" onclick="lgAdmin()">Se connecter</button>
